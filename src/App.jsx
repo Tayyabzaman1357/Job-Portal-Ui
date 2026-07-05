@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
+import LandingPage from './screens/LandingPage';
 import Dashboard from './screens/Dashboard';
 import JobDetails from './screens/JobDetails';
 import Auth from './screens/Auth';
-const INITIAL_MATRIX = [
+import Profile from './screens/Profile';
+import Settings from './screens/Settings';
+import PostJob from './screens/PostJob';
+import { SplashScreen, ForgotPassword, Notifications } from './screens/Extras';
+
+const STATIC_15_JOBS = [
   { id: 1, title: 'Frontend UI Developer', company: 'Axorvian Tech', location: 'Karachi (Remote)', salary: '$45k - $60k', type: 'Full-time', description: 'Looking for a specialist proficient in React, Tailwind CSS, and Figma prototype conversion.' },
   { id: 2, title: 'Full-Stack Engineer', company: 'Nexus Labs', location: 'Hybrid', salary: '$70k - $90k', type: 'Contract', description: 'Manage robust REST APIs with Node.js and build sleek dashboard view layers.' },
   { id: 3, title: 'Lead UI/UX Designer', company: 'Creative Fluid', location: 'Remote', salary: '$50k - $65k', type: 'Full-time', description: 'Design complex design systems, high-fidelity prototypes, and design-to-code components.' },
@@ -21,31 +27,49 @@ const INITIAL_MATRIX = [
 ];
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState("login");
+  const [currentScreen, setCurrentScreen] = useState('splash');
   const [selectedJob, setSelectedJob] = useState(null);
-const [user, setUser] = useState(null);
- const handleLogout = () => {
+  const [user, setUser] = useState({ name: 'Tayyab Zaman', email: 'tayyab@axorvian.internal' });
+  
+  // Jobs ecosystem global mutable array state
+  const [jobs, setJobs] = useState(STATIC_15_JOBS);
+
+  const handleAddJob = (newJob) => {
+    setJobs([newJob, ...jobs]); // Inserts new job post directly at the top of listings
+  };
+
+  const handleLogout = () => {
     setUser(null);
     setCurrentScreen('login');
   };
 
   return (
-    <div>
-      {currentScreen === 'login' && (
-        <Auth onNavigate={setCurrentScreen} setUser={setUser} />
-      )}
+    <div className="antialiased min-h-screen selection:bg-pink-500 selection:text-white">
+      {currentScreen === 'splash' && <SplashScreen onNavigate={setCurrentScreen} />}
+      {currentScreen === 'landing' && <LandingPage onNavigate={setCurrentScreen} />}
+      {currentScreen === 'login' && <Auth onNavigate={setCurrentScreen} setUser={setUser} />}
+      {currentScreen === 'forgot' && <ForgotPassword onNavigate={setCurrentScreen} />}
+
       {currentScreen === 'dashboard' && (
         <Dashboard 
           onNavigate={setCurrentScreen} 
           setSelectedJob={setSelectedJob} 
-          jobsList={INITIAL_MATRIX} 
+          jobsList={jobs} 
           user={user} 
           onLogout={handleLogout} 
         />
       )}
-      {currentScreen === 'details' && (
-        <JobDetails job={selectedJob} onNavigate={setCurrentScreen} />
+      
+      {currentScreen === 'details' && <JobDetails job={selectedJob} onNavigate={setCurrentScreen} />}
+      
+      {/* Recruiter Action Pipeline Passdown */}
+      {currentScreen === 'post-job' && (
+        <PostJob onNavigate={setCurrentScreen} onAddJob={handleAddJob} />
       )}
+      
+      {currentScreen === 'profile' && <Profile onNavigate={setCurrentScreen} user={user} />}
+      {currentScreen === 'settings' && <Settings onNavigate={setCurrentScreen} />}
+      {currentScreen === 'notifications' && <Notifications onNavigate={setCurrentScreen} />}
     </div>
   );
 }

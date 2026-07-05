@@ -16,11 +16,11 @@ export default function Profile({ onNavigate }) {
           <div className="w-20 h-20 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-black mx-auto mb-4">
             TZ
           </div>
-          <h2 className="text-xl font-bold text-gray-900">Talha Zia</h2>
+          <h2 className="text-xl font-bold text-gray-900">Tayyab zaman</h2>
           <p className="text-sm text-gray-500 mb-4">Product Design Intern</p>
           <div className="border-t border-gray-100 pt-4 text-left space-y-2 text-xs text-gray-600">
-            <p>📍 Karachi, Pakistan</p>
-            <p>📧 talha@axorvian.internal</p>
+            <p>Karachi, Pakistan</p>
+            <p>tayyab@axorvian.internal</p>
           </div>
           <Button variant="outline" className="w-full mt-6 text-xs" onClick={() => onNavigate('settings')}>
             Edit Settings
